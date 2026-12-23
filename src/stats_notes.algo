@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Algo>
+    <description texte="Meilleure note, moins bonne note et nombre de notes au moins egales a 10" courant="" />
+    <fonction fctcode="" fctetat="inactif" />
+    <repere repetat="inactif" repcode="-10#10#-10#10#2#2" />
+    <item algoitem="VARIABLES" code="100#declarationsvariables">
+        <item algoitem="n EST_DU_TYPE NOMBRE" code="1#NOMBRE#n" />
+        <item algoitem="i EST_DU_TYPE NOMBRE" code="1#NOMBRE#i" />
+        <item algoitem="note EST_DU_TYPE NOMBRE" code="1#NOMBRE#note" />
+        <item algoitem="meilleure EST_DU_TYPE NOMBRE" code="1#NOMBRE#meilleure" />
+        <item algoitem="pire EST_DU_TYPE NOMBRE" code="1#NOMBRE#pire" />
+        <item algoitem="reussies EST_DU_TYPE NOMBRE" code="1#NOMBRE#reussies" />
+    </item>
+    <item algoitem="DEBUT_ALGORITHME" code="101#debutalgo">
+        <item algoitem='AFFICHER "Nombre de notes : "' code="4#Nombre de notes : #0" />
+        <item algoitem="LIRE n" code="2#n#pasliste" />
+        <item algoitem="meilleure PREND_LA_VALEUR 0" code="5#meilleure#0#pasliste" />
+        <item algoitem="pire PREND_LA_VALEUR 20" code="5#pire#20#pasliste" />
+        <item algoitem="reussies PREND_LA_VALEUR 0" code="5#reussies#0#pasliste" />
+        <item algoitem="POUR i ALLANT_DE 1 A n" code="12#i#1#n">
+            <item algoitem="DEBUT_POUR" code="13#debutpour" />
+            <item algoitem="LIRE note" code="2#note#pasliste" />
+            <item algoitem="TANT_QUE (note&lt;0 OU note&gt;20) FAIRE" code="15#note&lt;0 OU note&gt;20">
+                <item algoitem="DEBUT_TANT_QUE" code="16#debuttantque" />
+                <item algoitem='AFFICHER "Note invalide, entrez une valeur entre 0 et 20"' code="4#Note invalide, entrez une valeur entre 0 et 20#1" />
+                <item algoitem="LIRE note" code="2#note#pasliste" />
+                <item algoitem="FIN_TANT_QUE" code="17#fintantque" />
+            </item>
+            <item algoitem="SI (note&gt;meilleure) ALORS" code="6#note&gt;meilleure">
+                <item algoitem="DEBUT_SI" code="7#debutsi" />
+                <item algoitem="meilleure PREND_LA_VALEUR note" code="5#meilleure#note#pasliste" />
+                <item algoitem="FIN_SI" code="8#finsi" />
+            </item>
+            <item algoitem="SI (note&lt;pire) ALORS" code="6#note&lt;pire">
+                <item algoitem="DEBUT_SI" code="7#debutsi" />
+                <item algoitem="pire PREND_LA_VALEUR note" code="5#pire#note#pasliste" />
+                <item algoitem="FIN_SI" code="8#finsi" />
+            </item>
+            <item algoitem="SI (note&gt;=10) ALORS" code="6#note&gt;=10">
+                <item algoitem="DEBUT_SI" code="7#debutsi" />
+                <item algoitem="reussies PREND_LA_VALEUR reussies+1" code="5#reussies#reussies+1#pasliste" />
+                <item algoitem="FIN_SI" code="8#finsi" />
+            </item>
+            <item algoitem="FIN_POUR" code="14#finpour" />
+        </item>
+        <item algoitem='AFFICHER "Meilleure note : "' code="4#Meilleure note : #0" />
+        <item algoitem="AFFICHER meilleure" code="3#meilleure#1#pasliste" />
+        <item algoitem='AFFICHER "Moins bonne note : "' code="4#Moins bonne note : #0" />
+        <item algoitem="AFFICHER pire" code="3#pire#1#pasliste" />
+        <item algoitem='AFFICHER "Notes au moins egales a 10 : "' code="4#Notes au moins egales a 10 : #0" />
+        <item algoitem="AFFICHER reussies" code="3#reussies#1#pasliste" />
+    </item>
+    <item algoitem="FIN_ALGORITHME" code="102#finalgo" />
+</Algo>
