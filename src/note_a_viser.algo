@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Algo>
+    <description texte="Note a obtenir pour atteindre un objectif" courant="" />
+    <fonction fctcode="" fctetat="inactif" />
+    <repere repetat="inactif" repcode="-10#10#-10#10#2#2" />
+    <item algoitem="VARIABLES" code="100#declarationsvariables">
+        <item algoitem="moyenne EST_DU_TYPE NOMBRE" code="1#NOMBRE#moyenne" />
+        <item algoitem="totalCoef EST_DU_TYPE NOMBRE" code="1#NOMBRE#totalCoef" />
+        <item algoitem="objectif EST_DU_TYPE NOMBRE" code="1#NOMBRE#objectif" />
+        <item algoitem="coefExam EST_DU_TYPE NOMBRE" code="1#NOMBRE#coefExam" />
+        <item algoitem="requise EST_DU_TYPE NOMBRE" code="1#NOMBRE#requise" />
+    </item>
+    <item algoitem="DEBUT_ALGORITHME" code="101#debutalgo">
+        <item algoitem="AFFICHER &quot;Entrez : moyenne actuelle, total des coefficients, objectif, coefficient de l'examen&quot;" code="4#Entrez : moyenne actuelle, total des coefficients, objectif, coefficient de l'examen#1" />
+        <item algoitem="LIRE moyenne" code="2#moyenne#pasliste" />
+        <item algoitem="LIRE totalCoef" code="2#totalCoef#pasliste" />
+        <item algoitem="LIRE objectif" code="2#objectif#pasliste" />
+        <item algoitem="LIRE coefExam" code="2#coefExam#pasliste" />
+        <item algoitem="requise PREND_LA_VALEUR (objectif*(totalCoef+coefExam)-moyenne*totalCoef)/coefExam" code="5#requise#(objectif*(totalCoef+coefExam)-moyenne*totalCoef)/coefExam#pasliste" />
+        <item algoitem="SI (requise&gt;20) ALORS" code="6#requise&gt;20">
+            <item algoitem="DEBUT_SI" code="7#debutsi" />
+            <item algoitem='AFFICHER "Objectif impossible avec cet examen"' code="4#Objectif impossible avec cet examen#1" />
+            <item algoitem="FIN_SI" code="8#finsi" />
+            <item algoitem="SINON" code="9#sinon">
+                <item algoitem="DEBUT_SINON" code="10#debutsinon" />
+                <item algoitem="SI (requise&lt;=0) ALORS" code="6#requise&lt;=0">
+                    <item algoitem="DEBUT_SI" code="7#debutsi" />
+                    <item algoitem='AFFICHER "Objectif atteint meme avec 0"' code="4#Objectif atteint meme avec 0#1" />
+                    <item algoitem="FIN_SI" code="8#finsi" />
+                    <item algoitem="SINON" code="9#sinon">
+                        <item algoitem="DEBUT_SINON" code="10#debutsinon" />
+                        <item algoitem='AFFICHER "Note minimale a obtenir : "' code="4#Note minimale a obtenir : #0" />
+                        <item algoitem="AFFICHER requise" code="3#requise#1#pasliste" />
+                        <item algoitem="FIN_SINON" code="11#finsinon" />
+                    </item>
+                </item>
+                <item algoitem="FIN_SINON" code="11#finsinon" />
+            </item>
+        </item>
+    </item>
+    <item algoitem="FIN_ALGORITHME" code="102#finalgo" />
+</Algo>
