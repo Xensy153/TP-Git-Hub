@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Algo>
-    <description texte="Moyenne ponderee avec controle de saisie" courant="" />
+    <description texte="Moyenne ponderee avec mention" courant="" />
     <fonction fctcode="" fctetat="inactif" />
     <repere repetat="inactif" repcode="-10#10#-10#10#2#2" />
     <item algoitem="VARIABLES" code="100#declarationsvariables">
@@ -34,6 +34,31 @@
         <item algoitem="moyenne PREND_LA_VALEUR somme/totalCoef" code="5#moyenne#somme/totalCoef#pasliste" />
         <item algoitem='AFFICHER "Moyenne : "' code="4#Moyenne : #0" />
         <item algoitem="AFFICHER moyenne" code="3#moyenne#1#pasliste" />
+        <item algoitem="SI (moyenne&gt;=0 ET moyenne&lt;10) ALORS" code="6#moyenne&gt;=0 ET moyenne&lt;10">
+            <item algoitem="DEBUT_SI" code="7#debutsi" />
+            <item algoitem='AFFICHER "Mention : Non valide"' code="4#Mention : Non valide#1" />
+            <item algoitem="FIN_SI" code="8#finsi" />
+        </item>
+        <item algoitem="SI (moyenne&gt;=10 ET moyenne&lt;12) ALORS" code="6#moyenne&gt;=10 ET moyenne&lt;12">
+            <item algoitem="DEBUT_SI" code="7#debutsi" />
+            <item algoitem='AFFICHER "Mention : Passable"' code="4#Mention : Passable#1" />
+            <item algoitem="FIN_SI" code="8#finsi" />
+        </item>
+        <item algoitem="SI (moyenne&gt;=12 ET moyenne&lt;14) ALORS" code="6#moyenne&gt;=12 ET moyenne&lt;14">
+            <item algoitem="DEBUT_SI" code="7#debutsi" />
+            <item algoitem='AFFICHER "Mention : Assez bien"' code="4#Mention : Assez bien#1" />
+            <item algoitem="FIN_SI" code="8#finsi" />
+        </item>
+        <item algoitem="SI (moyenne&gt;=14 ET moyenne&lt;16) ALORS" code="6#moyenne&gt;=14 ET moyenne&lt;16">
+            <item algoitem="DEBUT_SI" code="7#debutsi" />
+            <item algoitem='AFFICHER "Mention : Bien"' code="4#Mention : Bien#1" />
+            <item algoitem="FIN_SI" code="8#finsi" />
+        </item>
+        <item algoitem="SI (moyenne&gt;=16 ET moyenne&lt;21) ALORS" code="6#moyenne&gt;=16 ET moyenne&lt;21">
+            <item algoitem="DEBUT_SI" code="7#debutsi" />
+            <item algoitem='AFFICHER "Mention : Tres bien"' code="4#Mention : Tres bien#1" />
+            <item algoitem="FIN_SI" code="8#finsi" />
+        </item>
     </item>
     <item algoitem="FIN_ALGORITHME" code="102#finalgo" />
 </Algo>
