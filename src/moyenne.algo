@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Algo>
-    <description texte="Moyenne ponderee" courant="" />
+    <description texte="Moyenne ponderee avec controle de saisie" courant="" />
     <fonction fctcode="" fctetat="inactif" />
     <repere repetat="inactif" repcode="-10#10#-10#10#2#2" />
     <item algoitem="VARIABLES" code="100#declarationsvariables">
@@ -20,6 +20,12 @@
         <item algoitem="POUR i ALLANT_DE 1 A n" code="12#i#1#n">
             <item algoitem="DEBUT_POUR" code="13#debutpour" />
             <item algoitem="LIRE note" code="2#note#pasliste" />
+            <item algoitem="TANT_QUE (note&lt;0 OU note&gt;20) FAIRE" code="15#note&lt;0 OU note&gt;20">
+                <item algoitem="DEBUT_TANT_QUE" code="16#debuttantque" />
+                <item algoitem='AFFICHER "Note invalide, entrez une valeur entre 0 et 20"' code="4#Note invalide, entrez une valeur entre 0 et 20#1" />
+                <item algoitem="LIRE note" code="2#note#pasliste" />
+                <item algoitem="FIN_TANT_QUE" code="17#fintantque" />
+            </item>
             <item algoitem="LIRE coef" code="2#coef#pasliste" />
             <item algoitem="somme PREND_LA_VALEUR somme+note*coef" code="5#somme#somme+note*coef#pasliste" />
             <item algoitem="totalCoef PREND_LA_VALEUR totalCoef+coef" code="5#totalCoef#totalCoef+coef#pasliste" />
